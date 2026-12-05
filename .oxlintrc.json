@@ -37,6 +37,10 @@
         "tests/**/solid/**"
       ],
       "rules": { "react/jsx-key": "off" }
+    },
+    {
+      "files": ["**/*.bench.ts"],
+      "rules": { "vitest/expect-expect": "off" }
     }
   ]
 }

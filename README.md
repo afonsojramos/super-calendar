@@ -7,6 +7,7 @@
   <a href="https://jsr.io/@super-calendar/native"><img alt="JSR version" src="https://img.shields.io/jsr/v/@super-calendar/native?style=flat-square&amp;label=JSR&amp;color=F7DF1E" /></a>
   <a href="https://npmx.dev/package/@super-calendar/native"><img alt="npmx" src="https://img.shields.io/badge/npmx-view-8A2BE2?style=flat-square" /></a>
   <a href="https://github.com/afonsojramos/super-calendar/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/afonsojramos/super-calendar/ci.yml?branch=main&amp;style=flat-square&amp;label=CI" /></a>
+  <a href="https://app.codspeed.io/afonsojramos/super-calendar?utm_source=badge"><img src="https://img.shields.io/endpoint?url=https://codspeed.io/badge.json" alt="CodSpeed"/></a>
   <a href="#license"><img alt="MIT license" src="https://img.shields.io/npm/l/@super-calendar/native?style=flat-square" /></a>
 </p>
 

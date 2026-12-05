@@ -57,8 +57,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsdown && node ../../scripts/build-package-docs.mjs core",
-    "bench": "bun scripts/bench.ts"
+    "build": "tsdown && node ../../scripts/build-package-docs.mjs core"
   },
   "peerDependencies": {
     "date-fns": ">=3",
