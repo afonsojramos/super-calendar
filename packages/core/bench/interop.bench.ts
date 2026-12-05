@@ -12,7 +12,9 @@ const icalEvents: ICalEvent[] = monthEvents(200).map((event, i) => ({
   uid: `event-${i}@super-calendar`,
   description: `Description for event ${i}, long enough to fold across several iCal lines when written.`,
   location: `Room ${i % 12}`,
-  ...(i % 10 === 0 ? { recurrence: { freq: "weekly" as const, weekdays: [1, 3] as (1 | 3)[] } } : {}),
+  ...(i % 10 === 0
+    ? { recurrence: { freq: "weekly" as const, weekdays: [1, 3] as (1 | 3)[] } }
+    : {}),
 }));
 const now = new Date(2026, 5, 1);
 
