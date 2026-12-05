@@ -37,6 +37,8 @@ support files.
   contracts against React 18 source and built entries in Chromium.
 - `pnpm build:demos && pnpm test:demos`: build and check the three published demos.
 - `pnpm build && pnpm bench:web`: collect production renderer and bundle baselines.
+- `pnpm bench`: build `@super-calendar/core` and run the core micro-benchmarks
+  (see [Core micro-benchmarks](#core-micro-benchmarks)).
 - `pnpm exec vitest run --project native`: run one project. Other project names are
   `node`, `dom`, `solid`, and `solid-server`.
 
@@ -151,3 +153,19 @@ Profile native interactions in a release build on a physical device. Record the
 device, OS, refresh rate, event workload, and build revision. Measure input
 response and JS/UI frame times separately. Development builds, native-web tests,
 and the recorded-gesture unit harness do not establish native performance.
+
+## Core micro-benchmarks
+
+`pnpm bench` builds `@super-calendar/core` and runs the Vitest benchmarks in
+`packages/core/bench` against `packages/core/dist`, the code consumers run. They
+cover the pure functions that run on every render or scroll: month and
+multi-week grids, day and month-week event layout, grouping by day, recurrence
+expansion, iCalendar import and export, and time-zone conversion. They measure
+CPU cost only, not React reconciliation, the Reanimated UI thread, or list
+virtualization. The run pins `TZ=UTC` so local-time date math is the same on
+every machine.
+
+The `CodSpeed` workflow runs the same command in CodSpeed's CPU simulation on
+every push to `main` and every pull request, and reports regressions on the pull
+request. Results are on the
+[CodSpeed dashboard](https://app.codspeed.io/afonsojramos/super-calendar).
